@@ -43,6 +43,11 @@ let package = Package(
       // System frameworks and libraries required by GoogleMobileAds. Explicitly declared here to
       // support users with Clang modules disabled (e.g., Unity-exported Xcode projects), where
       // module map autolinking does not apply.
+      //
+      // MarketplaceKit (iOS 17.4+) is intentionally omitted: it is auto-linked via
+      // LC_LINKER_OPTION in GoogleMobileAds.xcframework, which weak-links it when referenced and
+      // avoids propagating a required LC_LOAD_DYLIB to transitive thin launcher targets on
+      // iOS < 17.4.
       linkerSettings: [
         .linkedLibrary("sqlite3"),
         .linkedLibrary("z"),
@@ -56,7 +61,6 @@ let package = Package(
         .linkedFramework("CoreVideo"),
         .linkedFramework("Foundation"),
         .linkedFramework("JavaScriptCore"),
-        .linkedFramework("MarketplaceKit"),
         .linkedFramework("MediaPlayer"),
         .linkedFramework("MessageUI"),
         .linkedFramework("MobileCoreServices"),

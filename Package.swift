@@ -56,7 +56,6 @@ let package = Package(
         .linkedFramework("CoreVideo"),
         .linkedFramework("Foundation"),
         .linkedFramework("JavaScriptCore"),
-        .linkedFramework("MarketplaceKit"),
         .linkedFramework("MediaPlayer"),
         .linkedFramework("MessageUI"),
         .linkedFramework("MobileCoreServices"),
